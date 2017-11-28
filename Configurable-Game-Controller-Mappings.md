@@ -1,5 +1,7 @@
 ## Installation
-Add the dependency to your core project: compile "de.golfgl.gdxcontrollerutils:gdx-controllerutils-mapping:$cuversion"
+Add the dependency to your core project: 
+
+    compile "de.golfgl.gdxcontrollerutils:gdx-controllerutils-mapping:$cuversion"
 
 ## Usage
 Make sure that you have read and understood [Documentation on libGDX' controller interface](https://github.com/libgdx/libgdx/wiki/Controllers). This extension provides a configurable mapping on top of that.
