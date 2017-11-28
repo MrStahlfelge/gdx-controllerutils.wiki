@@ -5,10 +5,10 @@ Add the dependency to your core project:
 
 ## Usage
 
-Despite its name, you can use `ControllerMenuStage` and the other classes even without game controllers, but to make your game's GUI fully keyboard operatable.
+Despite its name, you can use `ControllerMenuStage` and the other classes even without game controllers, but to make your game's GUI fully keyboard operable.
 
 ### ControllerMenuStage
-Use `ControllerMenuStage` instead of `Stage` in your game. Every Actor that should be operatable by buttons must be added by calling `addFocussableActor` when adding it to the stage:
+Use `ControllerMenuStage` instead of `Stage` in your game. Every Actor that should be operable by buttons must be added by calling `addFocussableActor` when adding it to the stage:
 
         startMenu.addActor(playButton);
         stage.addFocussableActor(playButton);
