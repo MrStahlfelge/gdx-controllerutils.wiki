@@ -91,9 +91,9 @@ You can call this method in the `render()` or `act()` method of your mapping con
 * `need_second_button`: this is returned when your `ConfiguredInput` is an axis, but the user pressed a button. The pressed button is mapped to the positive axis value, now the negative axis value button must be defined
 * `not_added_need_button`: this is returned when your `ConfiguredInput` is an axis and its positive axis value is already mapped to a button, but the user now did not pressed a button.
 
-(An example mapping configuration will be added here).
+If you want to redefine a mapping, reset the old defined mapping by calling `resetMappings()`.
 
-If you want to redefine a mapping, reset the old defined mapping by calling ...
+You can find an **example mapping configuration dialog** for the NES controller on Gist: [GamePadMappingDialog.java](https://gist.github.com/MrStahlfelge/b7dcef41050bd40130f515f14cce44d3).
 
 ### Loading and saving user's recorded mappings
 Of course, you want to save a recorded mapping so your players don't need to redefine it again every time they fire up the game. `ControllerMappings` provides `toJson()` and `fillFromJson(jsonValue)` methods for this.
