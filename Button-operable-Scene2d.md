@@ -8,17 +8,18 @@ Add the dependency to your core project:
 Despite its name, you can use `ControllerMenuStage` and the other classes even without game controllers, but to make your game's GUI fully keyboard operable.
 
 ### ControllerMenuStage
-Use `ControllerMenuStage` instead of `Stage` in your game. Every Actor that should be operable by buttons must be added by calling `addFocussableActor` when adding it to the stage:
+Use `ControllerMenuStage` instead of `Stage` in your game. Every Actor that should be operable by buttons must be posted to the Stage by calling `addFocussableActor`:
 
-        startMenu.addActor(playButton);
+        stage.addActor(playButton);
         stage.addFocussableActor(playButton);
 
-The first focused Actor must be set by calling
+The initially focused Actor must be set by calling
 
         stage.setFocussedActor(playButton);
 
 That's all.
 
+#### More options
 You can also set an actor that is automatically hit when Escape (or back on Android) is pressed:
 
         stage.setEscapeActor(exitButton);
@@ -28,4 +29,4 @@ You can override most methods in `ControllerMenuStage` to adjust its behaviour t
 ### ControllerMenuDialog
 `ControllerMenuDialog` is a dialog adjusted to use with `ControllerMenuStage`: it automatically focuses its first button when shown, and restores the focus to the last Actor of the parent stage when hidden.
 
-When you add own buttons to the dialog without calling the `button()` methods, make sure to add it to `buttonsToAdd` array.
+When you add own buttons to the dialog without calling the `button()` methods, make sure to add it to `buttonsToAdd` array. All Actors listed in this array will be posted as focusable Actors to the Stage when ControllerMenuDialog is shown.
