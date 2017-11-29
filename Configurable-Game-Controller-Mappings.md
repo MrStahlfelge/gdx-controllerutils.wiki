@@ -24,12 +24,12 @@ The main class of this extension is `ControllerMappings`. At the creation of you
 
 
 ### Defining the buttons and axis your game needs
-Each game needs different controller buttons and axis. While retro games will work best with a D-Pad and up to four buttons, others will need two analog axis to work. You define the needed input types by instantiating a `ConfiguredInput` object. Its constructor takes the type of the input (button, analog axis, digital axis or digital or analog axis) and a unique identification number for this input: 
+Each game needs different controller buttons and axis. While retro games will work best with a D-Pad and up to four buttons, others will need two analog axis to work. You define the needed input types by adding `ConfiguredInput` objects to the mapping. `ConfiguredInput`'s constructor takes the type of the input (button, analog axis, digital axis or digital or analog axis) and a unique identification number: 
 
     public static final int BUTTON_JUMP = 0;
     new ConfiguredInput(ConfiguredInput.Type.button, BUTTON_JUMP)
 
-Add such configured inputs by calling `addConfiguredInput()` of `ControllerMappings`. For example, the following calls define a good old NES-style gamepad. They are best placed in `MyControllerMapping`'s constructor:
+Add the configured inputs by calling `addConfiguredInput()` of `ControllerMappings`. For example, the following calls placed in `MyControllerMapping`'s constructor define a good old NES-style gamepad (D-Pad, two action buttons, Start and Select): 
 
     public static final int BUTTON_JUMP = 0;
     public static final int BUTTON_FIRE = 1;
@@ -51,13 +51,13 @@ Add such configured inputs by calling `addConfiguredInput()` of `ControllerMappi
         commitConfig();
     }
 
-As you see, you must commit the configuration by calling `commitConfig()`.
+You must commit the configuration by calling `commitConfig()` before actually using it.
 
 #### The different input types
-As said before, `ControllerMappings` support four different controller input types. While `ConfiguredInput.Type.button` should be clear, difference between `axisDigital`, `axisAnalog` and `axis` is probably not at first glance. [Read the JavaDoc](https://github.com/MrStahlfelge/gdx-controllerutils/blob/master/core-mapping/src/de/golfgl/gdx/controllers/mapping/ConfiguredInput.java) for clarification.
+As said before, `ControllerMappings` support four different controller input types. While `ConfiguredInput.Type.button` should be self-explanatory, difference between `axisDigital`, `axisAnalog` and `axis` is probably not at first glance. [Read the JavaDoc](https://github.com/MrStahlfelge/gdx-controllerutils/blob/master/core-mapping/src/de/golfgl/gdx/controllers/mapping/ConfiguredInput.java) for clarification.
 
 ### Define a default mapping
-Override `ControllerMappings`' `getDefaultMapping()` method:
+To define a default mapping, override `ControllerMappings`' `getDefaultMapping()` method:
 
     @Override
     public boolean getDefaultMapping(MappedInputs defaultMapping) {
@@ -74,31 +74,46 @@ Override `ControllerMappings`' `getDefaultMapping()` method:
         return true;
     }
 
+If needed, you can query the name of the controller that was connected and is not already mapped from the `MappedInputs` object parameter.
+
 ### Let the user record his own mapping
-    mappings.recordMapping(controller, idToRecord);
+Of course, the most important feature of a configurable Game Controller Mapping is the ability to let the user record his the inputs of his own controller. Use the `recordMapping()` method for it. It takes the `Controller` for which the mapping should be recorded and the id of the `ConfiguredInput` you want to record:
 
-returns `ControllerMappings.RecordResult`:
-`recorded, nothing_done, not_added, need_second_button, not_added_need_button`
+    controllerMappings.recordMapping(controller, AXIS_VERTICAL);
 
-Don't call on every `render()`, wait 100ms.
+You can call this method in the `render()` or `act()` method of your mapping configuration dialog, but you should not call this method on every `render()` as it needs to poll all inputs of the given Controller. Wait 100ms or so.
+
+`recordMappings` returns a `ControllerMappings.RecordResult` which informs you what happened:
+
+* `recorded`: A mapping for the given `ConfiguredInput` was recorded
+* `nothing_done`: Nothing was done (user did not press a button)
+* `not_added`: User pressed a button that was not applicable for the given `ConfiguredInput`, or a mapping for the given input is already defined
+* `need_second_button`: this is returned when your `ConfiguredInput` is an axis, but the user pressed a button. The pressed button is mapped to the positive axis value, now the negative axis value button must be defined
+* `not_added_need_button`: this is returned when your `ConfiguredInput` is an axis and its positive axis value is already mapped to a button, but the user now did not pressed a button.
+
+(An example mapping configuration will be added here).
+
+If you want to redefine a mapping, reset the old defined mapping by calling ...
 
 ### Loading and saving user's recorded mappings
-    mappings.toJson()
-    mappings.fillFromJson(jsonValue);
+Of course, you want to save a recorded mapping so your players don't need to redefine it again every time they fire up the game. `ControllerMappings` provides `toJson()` and `fillFromJson(jsonValue)` methods for this.
 
 ### Polling a controller
-For polling controllers respecting your mapping, use the `MappedController`:
+For polling controllers respecting your mapping, use the `MappedController` instead of libGDX' `Controller`:
 
-        MappedController mappedController = new MappedController(controller, mappings);
+        MappedController mappedController = new MappedController(controller, controllerMappings);
         mappedController.isButtonPressed(BUTTON_JUMP);
         mappedController.getAxisValue(AXIS_HORIZONTAL);
-        Controllers.addListener(mappedController);
 
 ### Event based controller input
-For event based controller input recpecting your mapping, extend `MappedControllerAdapter`
+For event based controller input recpecting your mapping, extend `MappedControllerAdapter` and add it as a listener to libGDX' `Controller` interface:
+
+    Controllers.addListener(mappedController);
 
 ### Map controller input to keyboard input
-In many cases, especially when you do not use an analog axis, a game's controller input will give the player the same actions than keyboard input. You already defined input listeners for keyboard actions, so you just want to map the controller input to keyboard keys. You can use the convinience class `ControllerToInputAdapter` for this. Exmaple with the NES controller could be:
+In many cases, especially when you do not use an analog axis, a game's controller input will give the player the very same actions than keyboard input. You already defined input listeners for keyboard actions, so you just want to map the controller input to keyboard keys. There is a convinience class for this: `ControllerToInputAdapter` 
+
+The following code maps the NES-type controller defined above to keyboard actions:
 
         controllerToInputAdapter = new ControllerToInputAdapter(controllerMappings);
         controllerToInputAdapter.addButtonMapping(BUTTON_JUMP, Input.Keys.SPACE);
