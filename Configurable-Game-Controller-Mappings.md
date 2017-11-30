@@ -77,7 +77,7 @@ To define a default mapping, override `ControllerMappings`' `getDefaultMapping()
 If needed, you can query the name of the controller that was connected and is not already mapped from the `MappedInputs` object parameter.
 
 ### Let the user record his own mapping
-Of course, the most important feature of a configurable Game Controller Mapping is the ability to let the user record his the inputs of his own controller. Use the `recordMapping()` method for it. It takes the `Controller` for which the mapping should be recorded and the id of the `ConfiguredInput` you want to record:
+The most important feature of a configurable Game Controller Mapping is the ability to let the user record his the inputs of his own controller. Use the `recordMapping()` method for it. It takes the `Controller` for which the mapping should be recorded and the id of the `ConfiguredInput` you want to record:
 
     controllerMappings.recordMapping(controller, AXIS_VERTICAL);
 
@@ -99,7 +99,7 @@ You can find an **example mapping configuration dialog** for the NES controller 
 Of course, you want to save a recorded mapping so your players don't need to redefine it again every time they fire up the game. `ControllerMappings` provides `toJson()` and `fillFromJson(jsonValue)` methods for this.
 
 ### Polling a controller
-For polling controllers respecting your mapping, use the `MappedController` instead of libGDX' `Controller`:
+For polling controllers respecting your mapping, use the `MappedController` instead of calling libGDX' `Controller` directly:
 
         MappedController mappedController = new MappedController(controller, controllerMappings);
         mappedController.isButtonPressed(BUTTON_JUMP);
@@ -108,10 +108,12 @@ For polling controllers respecting your mapping, use the `MappedController` inst
 ### Event based controller input
 For event based controller input recpecting your mapping, extend `MappedControllerAdapter` and add it as a listener to libGDX' `Controller` interface:
 
-    Controllers.addListener(mappedController);
+    Controllers.addListener(new MappedControllerAdapter(controllerMappings) {
+            //override configuredXXX() methods here...
+        });
 
 ### Map controller input to keyboard input
-In many cases, especially when you do not use an analog axis, a game's controller input will give the player the very same actions than keyboard input. You already defined input listeners for keyboard actions, so you just want to map the controller input to keyboard keys. There is a convinience class for this: `ControllerToInputAdapter` 
+In many cases, especially if you do not use an analog axis, a game's controller input will give the player the very same actions than keyboard input. You already defined input listeners for keyboard actions, so you just want to map the controller input to keyboard keys. There is a convinience class for doing so: `ControllerToInputAdapter`.
 
 The following code maps the NES-type controller defined above to keyboard actions:
 
