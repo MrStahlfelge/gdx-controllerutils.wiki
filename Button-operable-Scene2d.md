@@ -17,7 +17,7 @@ The initially focused Actor must be set by calling
 
         stage.setFocussedActor(playButton);
 
-That's all. If the focussed actor is not highlighted according to the skin's mouse over style, make sure that the actor is layed out correct before calling `setFocussedActor``, typically by calling `validate()` on a surrounding Table.
+That's all. If the focussed actor is not highlighted according to the skin's mouse over style, make sure that the actor is layed out correct before calling `setFocussedActor`, typically by calling `validate()` on a surrounding Table.
 
 #### More options
 You can also set an actor that is automatically hit when Escape (or back on Android) is pressed:
