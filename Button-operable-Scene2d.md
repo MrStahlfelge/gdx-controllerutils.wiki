@@ -30,3 +30,6 @@ You can override most methods in `ControllerMenuStage` to adjust its behaviour t
 `ControllerMenuDialog` is a dialog adjusted to use with `ControllerMenuStage`: it automatically focuses its first button when shown, and restores the focus to the last Actor of the parent stage when hidden.
 
 When you add own buttons to the dialog without calling the `button()` methods, make sure to add it to `buttonsToAdd` array. All Actors listed in this array will be posted as focusable Actors to the Stage when ControllerMenuDialog is shown.
+
+### ControllerScrollablePane
+`ControllerScrollablePane` is a ScrollPane that you can use if you want that your ScrollPane can scroll on arrow keys or d-pad buttons.
