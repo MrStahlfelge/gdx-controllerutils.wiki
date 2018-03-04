@@ -125,3 +125,7 @@ The following code maps the NES-type controller defined above to keyboard action
         controllerToInputAdapter.addAxisMapping(AXIS_HORIZONTAL, Input.Keys.LEFT, Input.Keys.RIGHT);
         controllerToInputAdapter.addAxisMapping(AXIS_VERTICAL, Input.Keys.UP, Input.Keys.DOWN);
         controllerToInputAdapter.setInputListener(yourKeyboardInputListener);
+
+On game start, bind it to all controllers by calling `Controllers.addListener(controllerMappings.controllerToInputAdapter);`
+
+Then, on every applicable call to `Gdx.input.setInputprocessor`, make also a call to `controllerToInputAdapter.setInputprocessor`.
