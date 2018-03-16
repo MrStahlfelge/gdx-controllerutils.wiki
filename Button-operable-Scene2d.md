@@ -3,6 +3,14 @@ Add the dependency to your core project:
 
     compile "de.golfgl.gdxcontrollerutils:gdx-controllerutils-scene2d:$cuversion"
 
+For GWT, of course the source is needed in the HTML project:
+
+    compile "de.golfgl.gdxcontrollerutils:gdx-controllerutils-scene2d:$cuversion:sources"
+
+and the inheritance in gwt.xml:
+
+    <inherits name="de.golfgl.gdx.controllers.controller_scene2d" />
+
 ## Usage
 
 Despite its name, you can use `ControllerMenuStage` and the other classes even without game controllers, but to make your game's GUI fully keyboard operable.
