@@ -39,5 +39,14 @@ You can override most methods in `ControllerMenuStage` to adjust its behaviour t
 
 When you add own buttons to the dialog without calling the `button()` methods, make sure to add it to `buttonsToAdd` array. All Actors listed in this array will be posted as focusable Actors to the Stage when ControllerMenuDialog is shown.
 
-### ControllerScrollablePane
-`ControllerScrollablePane` is a ScrollPane that you can use if you want that your ScrollPane can scroll on arrow keys or d-pad buttons.
+### Other Actors
+controller-scene2d comes with the following actors that can be used with `ControllerMenuStage`. You can also get an idea of how controller-scene2d can be adjusted to your needs if you look into the sources.
+
+#### ControllerScrollPane
+`ControllerScrollablePane` is a ScrollPane that scrolls on arrow keys or d-pad buttons. The next focusable Actor gets the focus only if the ScrollPane cannot scroll any more.
+
+#### ControllerSlider
+`ControllerSlider` extends `Slider`. Its value is changed on arrow keys or d-pad buttons.
+
+#### ControllerList
+`ControllerList` extends Scene2d's `List`. On arrow keys or d-pad button the selected item is changed.
