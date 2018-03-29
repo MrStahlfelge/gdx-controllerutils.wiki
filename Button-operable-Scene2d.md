@@ -16,16 +16,16 @@ and the inheritance in gwt.xml:
 Despite its name, you can use `ControllerMenuStage` and the other classes even without game controllers, but to make your game's GUI fully keyboard operable.
 
 ### ControllerMenuStage
-Use `ControllerMenuStage` instead of `Stage` in your game. Every Actor that should be operable by buttons must be posted to the Stage by calling `addFocussableActor`:
+Use `ControllerMenuStage` instead of `Stage` in your game. Every Actor that should be operable by buttons must be posted to the Stage by calling `addFocusableActor`:
 
         stage.addActor(playButton);
-        stage.addFocussableActor(playButton);
+        stage.addFocusableActor(playButton);
 
 The initially focused Actor must be set by calling
 
-        stage.setFocussedActor(playButton);
+        stage.setFocusedActor(playButton);
 
-That's all. If the focussed actor is not highlighted according to the skin's mouse over style, make sure that the actor is layed out correct before calling `setFocussedActor`, typically by calling `validate()` on a surrounding Table.
+That's all. If the focused actor is not highlighted according to the skin's mouse over style, make sure that the actor is layed out correct before calling `setFocusedActor`, typically by calling `validate()` on a surrounding Table.
 
 #### More options
 You can also set an actor that is automatically hit when Escape (or back on Android) is pressed:
