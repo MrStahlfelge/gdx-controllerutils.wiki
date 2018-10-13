@@ -1,4 +1,6 @@
-Change the following lines in your build.gradle's desktop project:
+Thanks to [born2snipe](https://github.com/born2snipe) for his work on this.
+
+Just change the following lines in your build.gradle's desktop project to switch from libGDX controller implementation to Jamepad:
 
         compile "com.badlogicgames.gdx:gdx-controllers-desktop:$gdxVersion"
         compile "com.badlogicgames.gdx:gdx-controllers-platform:$gdxVersion:natives-desktop"
@@ -7,4 +9,15 @@ to:
 
         compile "de.golfgl.gdxcontrollerutils:gdx-controllers-jamepad:$cuversion"
 
-Note: desktop-jamepad is implemented in controllerutils 0.1.2 and later.
+This just affects the Desktop project.
+
+Note: desktop-jamepad is implemented in controllerutils 0.1.2-SNAPSHOT and later.
+
+Ups: 
+
+* Hotplugging!
+* A big controller mapping database which ensures your users probably won't need to remap their buttons
+
+Downs:
+
+* If a connected controller is not in the mapping databse, it is not shown.
