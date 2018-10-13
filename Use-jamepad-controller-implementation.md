@@ -21,4 +21,4 @@ Ups:
 Downs:
 
 * If a connected controller is not in the mapping databse, it is not shown.
-* D-Pad/POV values will be reported as buttons down/up. (Of course, it is just some piece of work to map the D-Pad buttons to POV to be done.)
+* D-Pad/POV values will be reported as buttons down/up. (Of course, it is just some piece of work to be done to map the D-Pad buttons to POV values)
