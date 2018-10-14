@@ -1,6 +1,6 @@
 Thanks to [born2snipe](https://github.com/born2snipe) for his work on this.
 
-Just change the following lines in your build.gradle's desktop project to switch from libGDX controller implementation to Jamepad:
+Just change the following lines in your build.gradle's desktop project to switch from libGDX controller implementation to [Jamepad](https://github.com/williamahartman/Jamepad):
 
         compile "com.badlogicgames.gdx:gdx-controllers-desktop:$gdxVersion"
         compile "com.badlogicgames.gdx:gdx-controllers-platform:$gdxVersion:natives-desktop"
