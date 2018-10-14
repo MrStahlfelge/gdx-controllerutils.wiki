@@ -76,6 +76,14 @@ To define a default mapping, override `ControllerMappings`' `getDefaultMapping()
 
 If needed, you can query the name of the controller that was connected and is not already mapped from the `MappedInputs` object parameter.
 
+#### Where to get a default mapping from?
+
+Controller button codes are unfortunately platform dependant. That's why there is a difference between Android and GWT in the example above. You find the default button and axis mappings here:
+
+* GWT/HTML5: [W3C](https://w3c.github.io/gamepad/#remapping)
+* Android: [Google](https://developer.android.com/training/game-controllers/controller-input) or [Amazon](https://developer.amazon.com/de/docs/fire-tv/game-controller-input.html#inputreference) (the constants are the same)
+* Desktop: For Jamepad, see [axis enum](https://github.com/williamahartman/Jamepad/blob/master/src/com/studiohartman/jamepad/ControllerAxis.java) and [button enum](https://github.com/williamahartman/Jamepad/blob/master/src/com/studiohartman/jamepad/ControllerButton.java). For libGDX' default desktop controller implementation, there is no default so I would recommend you to use the Xbox Controller mapping as this is the most widespread mapping.
+
 ### Let the user record his own mapping
 The most important feature of a configurable Game Controller Mapping is the ability to let the user record his the inputs of his own controller. Use the `recordMapping()` method for it. It takes the `Controller` for which the mapping should be recorded and the id of the `ConfiguredInput` you want to record:
 
