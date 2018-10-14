@@ -9,7 +9,7 @@ to:
 
         compile "de.golfgl.gdxcontrollerutils:gdx-controllers-jamepad:$cuversion"
 
-This just affects the Desktop project.
+This just affects the Desktop project. The implementation is compatible to the libGDX implementations, no code changes in your project needed.
 
 Note: desktop-jamepad is implemented in controllerutils 0.1.2-SNAPSHOT and later.
 
@@ -22,3 +22,7 @@ Downs:
 
 * If a connected controller is not in the mapping databse, it is not shown.
 * D-Pad/POV values will be reported as buttons down/up. (Of course, it is just some piece of work to be done to map the D-Pad buttons to POV values)
+
+Work still to be done:
+* Button to D-Pad mapping
+* Core-Project Class with standard button constants for WebGL, Android and Jamepad
