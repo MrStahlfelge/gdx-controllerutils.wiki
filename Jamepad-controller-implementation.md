@@ -24,5 +24,5 @@ This just affects the Desktop project. The implementation is compatible to the l
 * D-Pad/POV values will be reported as buttons down/up. (Of course, it is just some piece of work to be done to map the D-Pad buttons to POV values)
 
 ### Work still to be done:
-* Button to D-Pad mapping
+* Button to D-Pad mapping (can be done [like in GWT implementation](https://github.com/libgdx/libgdx/commit/66ac43392efc3c62bf6a598ddd95a8dc8038b1ed#diff-a57ca83c29806053f9a4f010adc1fbbd))
 * Core-Project Class with standard button constants for WebGL, Android and Jamepad
