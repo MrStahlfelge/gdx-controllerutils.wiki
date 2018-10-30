@@ -11,7 +11,7 @@ to:
 
 This just affects the Desktop project. The implementation is compatible to the libGDX implementations, no code changes in your project needed.
 
-**Note: desktop-jamepad is implemented in controllerutils 0.1.2-SNAPSHOT and later.**
+**Note: desktop-jamepad is implemented in controllerutils in v0.1.2 and above.**
 
 ### Ups: 
 
