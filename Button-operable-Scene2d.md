@@ -32,7 +32,7 @@ You can also set an actor that is automatically hit when Escape (or back on Andr
 
         stage.setEscapeActor(exitButton);
 
-You can override most methods in `ControllerMenuStage` to adjust its behaviour to your needs. Interesting methods for this are `isXxxKeycode` and `onFocusLost`/`onFocusGained`.
+Check out the other `set` methods as well to change behaviour. If you need even more control, you can override most methods in `ControllerMenuStage` to adjust its behaviour to your needs. Interesting methods for this are `isXxxKeycode` and `onFocusLost`/`onFocusGained`.
 
 ### ControllerMenuDialog
 `ControllerMenuDialog` is a dialog adjusted to use with `ControllerMenuStage`: it automatically focuses its first button when shown, and restores the focus to the last Actor of the parent stage when hidden.
