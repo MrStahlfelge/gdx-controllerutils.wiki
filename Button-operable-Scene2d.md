@@ -50,3 +50,6 @@ controller-scene2d comes with actors that can be used with `ControllerMenuStage`
 
 #### ControllerList
 `ControllerList` extends Scene2d's `List`. On arrow keys or d-pad button the selected item is changed.
+
+## Example project
+core-scene2d is shown with sources in [raeleus' Shadow Walker UI demo](https://github.com/raeleus/Shadow-Walker-UI).
