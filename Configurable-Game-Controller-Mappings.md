@@ -101,7 +101,7 @@ You can call this method in the `render()` or `act()` method of your mapping con
 
 If you want to redefine a mapping, reset the old defined mapping by calling `resetMappings()`.
 
-You can find an **example mapping configuration dialog** for the NES controller on Gist: [GamePadMappingDialog.java](https://gist.github.com/MrStahlfelge/b7dcef41050bd40130f515f14cce44d3).
+You can find an **example mapping configuration dialog** for the NES controller on Gist: [GamePadMappingDialog.java](https://gist.github.com/MrStahlfelge/b7dcef41050bd40130f515f14cce44d3) or in the [SMC Platformer example project](https://github.com/MrStahlfelge/SMC-libgdx).
 
 ### Loading and saving user's recorded mappings
 Of course, you want to save a recorded mapping so your players don't need to redefine it again every time they fire up the game. `ControllerMappings` provides `toJson()` and `fillFromJson(jsonValue)` methods for this.
@@ -137,3 +137,6 @@ The following code maps the NES-type controller defined above to keyboard action
 On game start, bind it to all controllers by calling `Controllers.addListener(controllerMappings.controllerToInputAdapter);`
 
 Then, on every applicable call to `Gdx.input.setInputprocessor`, make also a call to `controllerToInputAdapter.setInputprocessor`.
+
+## Example project
+Take a look at the [SMC Platformer example project](https://github.com/MrStahlfelge/SMC-libgdx) for sources using core-mapping.
