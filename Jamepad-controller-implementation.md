@@ -25,4 +25,4 @@ This just affects the Desktop project. The implementation is compatible to the l
 
 ### Work still to be done:
 * Button to D-Pad mapping (can be done [like in GWT implementation](https://github.com/libgdx/libgdx/commit/66ac43392efc3c62bf6a598ddd95a8dc8038b1ed#diff-a57ca83c29806053f9a4f010adc1fbbd))
-* Core-Project Class with standard button constants for WebGL, Android and Jamepad
+* Core-Project Class with standard button constants for WebGL, Android and Jamepad. For now see [issue #4](https://github.com/MrStahlfelge/gdx-controllerutils/issues/4#issuecomment-476687779) and [mapping doc](https://github.com/MrStahlfelge/gdx-controllerutils/wiki/Configurable-Game-Controller-Mappings#where-to-get-a-default-mapping-from)
