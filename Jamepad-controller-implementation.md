@@ -17,10 +17,11 @@ This just affects the Desktop project. The implementation is compatible to the l
 
 * Hotplugging!
 * A big controller mapping database which ensures your users probably won't need to remap their buttons
+* Rumble/vibration supported (you need to add gdx-controllers-advanced to your core project) since 0.2.0
 
 ### Downs:
 
-* If a connected controller is not in the mapping databse, it is not shown.
+* If a connected controller is not in the mapping database, it is not shown.
 * D-Pad/POV values will be reported as buttons down/up. (Of course, it is just some piece of work to be done to map the D-Pad buttons to POV values)
 
 ### Work still to be done:
