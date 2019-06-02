@@ -11,6 +11,7 @@ to:
 
         compile "de.golfgl.gdxcontrollerutils:gdx-controllers-gwt:$cuversion"
         compile "de.golfgl.gdxcontrollerutils:gdx-controllers-gwt:$cuversion:sources"
+        compile "de.golfgl.gdxcontrollerutils:gdx-controllers-advanced:$cuversion:sources"
 
 This just affects the Desktop project. The implementation is compatible to the libGDX implementations, no code changes in your project needed.
 
