@@ -17,7 +17,7 @@ This just affects the Desktop project. The implementation is compatible to the l
 
 * Hotplugging!
 * A big controller mapping database which ensures your users probably won't need to remap their buttons
-* Rumble/vibration supported (you need to add gdx-controllers-advanced to your core project) since 0.2.0
+* Rumble/vibration supported (you need to add [gdx-controllers-advanced](https://github.com/MrStahlfelge/gdx-controllerutils/wiki/Advanced-Controller-interface) to your core project to use it) since 0.2.0
 
 ### Downs:
 
