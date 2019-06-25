@@ -23,7 +23,14 @@ To enable iCade controller support, add the following line after calling `initia
 
     IosControllerManager.enableICade((IOSApplication) Gdx.app).getUIViewController(), Selector.register("keyPress:"));
 
-This will call some iOS methods that will send all iCade key events to your game's view controller's `keyPress` selector, and that's the problem: The normal libGDX backend's view controller dies not have such a selector. You need to add the following method to `IOSGraphics.java$IOSUIViewController` and build an own backend:
+This will call some iOS methods that will send all iCade key events to your game's view controller's `keyPress` selector. The normal libGDX backend's view controller does not have such a selector. From 1.9.10 on, you can add it by defining a new `MyUIViewController` class:
+
+```java
+public class MyUIViewController extends IOSGraphics.IOSUIViewController {
+    protected MyUIViewController(IOSApplication app, IOSGraphics graphics) {
+        super(app, graphics);
+    }
+
 
     @Callback
     @BindSelector("keyPress:")
@@ -31,5 +38,19 @@ This will call some iOS methods that will send all iCade key events to your game
     public static void keyPress(UIViewController self, Selector sel, UIKeyCommand sender) {
         IosControllerManager.keyPress(sender);
     }
+}
+``` 
 
-That's a lot of effort, on the other hand, you'll have a unique selling point for your game.
+and inject it in your `IOSLauncher`'s `createApplication()` method:
+
+        IOSApplication app = new IOSApplication(game, config) {
+            @Override
+            protected IOSGraphics.IOSUIViewController createUIViewController(IOSGraphics graphics) {
+                return new MyUIViewController(this, graphics);
+            }
+        };
+        return app;
+
+Prior to 1.9.10, that's not possible, you can [use an own iOS backend build](https://github.com/MrStahlfelge/gdx-backends/)
+
+That's a lot of effort, but you'll have a unique selling point for your game.
