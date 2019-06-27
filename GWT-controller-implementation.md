@@ -13,9 +13,7 @@ to:
         compile "de.golfgl.gdxcontrollerutils:gdx-controllers-gwt:$cuversion:sources"
         compile "de.golfgl.gdxcontrollerutils:gdx-controllers-advanced:$cuversion:sources"
 
-This just affects the Desktop project. The implementation is compatible to the libGDX implementations, no code changes in your project needed.
-
-**Note: gwt-controllers is added in controllerutils in v0.2.0 and above.**
+This just affects the HTMLproject. The implementation is compatible to the libGDX implementations, no code changes in your project needed.
 
 ### Ups: 
 
