@@ -18,7 +18,7 @@ This just affects the HTMLproject. The implementation is compatible to the libGD
 ### Ups: 
 
 * Use all GWT-controller-related bug fixes from libGDX 1.9.10 in your older projects. (That means, the controllers are working again in Firefox and Chrome.)
-* Implements [Adanced controller interface](https://github.com/MrStahlfelge/gdx-controllerutils/wiki/Advanced-Controller-interface)
+* Implements [Advanced controller interface](https://github.com/MrStahlfelge/gdx-controllerutils/wiki/Advanced-Controller-interface)
 
 ### Downs:
 
