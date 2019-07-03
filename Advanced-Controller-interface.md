@@ -10,8 +10,8 @@ And of course, you need to add the sources to your HTML project:
 
 After doing so, you check if a `Controller` is an instance of `AdvancedController` from your game to access the new features.
 
-### New features
-The following features are available through the advanced interface.
+### Features
+The following features are available through the advanced interface. See the [JavaDocs](https://github.com/MrStahlfelge/gdx-controllerutils/blob/master/core-advcontrollers/src/com/badlogic/gdx/controllers/AdvancedController.java) for further documentation.
 
 #### Query available features
 
