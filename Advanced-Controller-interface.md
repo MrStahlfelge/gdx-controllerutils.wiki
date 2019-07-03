@@ -1,4 +1,6 @@
-The `AdvancedController` interface gives you access to controller features that are not accessible by libGDX' core `Controller` interface. This way, you can get game controllers to vibrate on desktop, but there are more features available.
+The `AdvancedController` interface gives you access to controller features that are not accessible by libGDX' core `Controller` interface - if the platform-dependant controller implementation you are using implements this interface. This way, you can get game controllers to vibrate on desktop, but there are more features available. 
+
+### Installation
 
 Add the dependency to the core project:
 
@@ -12,6 +14,14 @@ After doing so, you check if a `Controller` is an instance of `AdvancedControlle
 
 ### Features
 The following features are available through the advanced interface. See the [JavaDocs](https://github.com/MrStahlfelge/gdx-controllerutils/blob/master/core-advcontrollers/src/com/badlogic/gdx/controllers/AdvancedController.java) for further documentation.
+
+Check if the returned controller is implementing the intefacew before using it:
+
+```java
+if (Controllers.getControllers().get(0) instancoOf AdvancedController {
+    // you are safe to use the new methods here
+}
+```
 
 #### Query available features
 
