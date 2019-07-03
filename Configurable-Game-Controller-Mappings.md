@@ -1,3 +1,5 @@
+Support configurable mappings for game controllers in your projects.
+
 ## Installation
 Add the dependency to your core project: 
 
