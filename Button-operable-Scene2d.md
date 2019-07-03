@@ -1,3 +1,5 @@
+Key and button supporting Stage with focusable Actors for Scene2d. This is also usable in games without Game Controller support.
+
 ## Installation
 Add the dependency to your core project: 
 
