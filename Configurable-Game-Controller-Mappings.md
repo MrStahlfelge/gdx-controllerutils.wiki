@@ -62,7 +62,7 @@ As said before, `ControllerMappings` support four different controller input typ
 To define a default mapping, override `ControllerMappings`' `getDefaultMapping()` method:
 
     @Override
-    public boolean getDefaultMapping(MappedInputs defaultMapping) {
+    public boolean getDefaultMapping(MappedInputs defaultMapping, Controller controller) {
         // see https://developer.android.com/reference/android/view/KeyEvent.html#KEYCODE_BUTTON_A
         boolean onAndroid = Gdx.app.getType() == Application.ApplicationType.Android;
 
@@ -85,6 +85,18 @@ Controller button codes are unfortunately platform dependant. That's why there i
 * GWT/HTML5 and iOS: [W3C](https://w3c.github.io/gamepad/#remapping)
 * Android: [Google](https://developer.android.com/training/game-controllers/controller-input) or [Amazon](https://developer.amazon.com/de/docs/fire-tv/game-controller-input.html#inputreference) (the constants are the same)
 * Desktop: For Jamepad, see [axis enum](https://github.com/williamahartman/Jamepad/blob/master/src/com/studiohartman/jamepad/ControllerAxis.java) and [button enum](https://github.com/williamahartman/Jamepad/blob/master/src/com/studiohartman/jamepad/ControllerButton.java). For libGDX' default desktop controller implementation, there is no default so I would recommend you to use the Xbox Controller mapping as this is the most widespread mapping.
+
+If you only use controller implementations from this library, you also have the possibility to query the default mapping through `AndvancedController.getMapping()`:
+
+    @Override
+    public boolean getDefaultMapping(MappedInputs defaultMapping, Controller controller) {
+        ControllerMapping controllerMapping = ((AdvancedController) controller).getMapping();
+
+        defaultMapping.putMapping(new MappedInput(AXIS_VERTICAL, new ControllerAxis(controllerMapping.axisLeftY)));
+        defaultMapping.putMapping(new MappedInput(AXIS_HORIZONTAL, new ControllerAxis(controllerMapping.axisLeftX)));
+        defaultMapping.putMapping(new MappedInput(BUTTON_JUMP, new ControllerButton(controllerMapping.buttonA)));
+        ...
+    }
 
 ### Let the user record his own mapping
 The most important feature of a configurable Game Controller Mapping is the ability to let the user record his the inputs of his own controller. Use the `recordMapping()` method for it. It takes the `Controller` for which the mapping should be recorded and the id of the `ConfiguredInput` you want to record:
