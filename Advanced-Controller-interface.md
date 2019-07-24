@@ -26,7 +26,7 @@ if (Controllers.getControllers().get(0) instancoOf AdvancedController {
 
     ControllerMapping getMapping();
 
-Returns an immutable `ControllerMapping` objects holding constants for the axis and button indices of the underlying platform, implementation or controller. For example, you can query the state of Button A platform and Controller independant with the following code: 
+Returns an immutable `ControllerMapping` object holding constants for the axis and button indices of the underlying platform, implementation or controller. You can query the state of Button A independant of the platform and connected controller type with the following code: 
 
     controller.getButton(controller.getMapping().buttonA));
 
@@ -50,7 +50,7 @@ Note that some buttons or axis can be set to `ControllerMapping.UNDEFINED`.
 
     String getUniqueId();
 
-If more than one controller of the same type is connected, this unique ID helps you identifying a certain controller.
+If more than one controller of the same type is connected, this unique ID helps you identifying a certain controller instance.
 
     boolean isConnected();
 
