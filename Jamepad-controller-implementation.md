@@ -11,13 +11,19 @@ to:
 
 This just affects the Desktop project. The implementation is compatible to the libGDX implementations, no code changes in your project needed.
 
-**Note: desktop-jamepad is implemented in controllerutils in v0.1.2 and above.**
+In case your project does not already declare the Jitpack repository, you need to do this as well:
+
+      repositories {
+          ...
+          maven { url "https://jitpack.io" }
+      }
 
 ### Ups: 
 
 * Hotplugging on Windows!
 * A big controller mapping database which ensures your users probably won't need to remap their buttons
 * Rumble/vibration supported (you need to add [gdx-controllers-advanced](https://github.com/MrStahlfelge/gdx-controllerutils/wiki/Advanced-Controller-interface) to your core project to use it) since 0.2.0
+* implements [AdvancedController interface](https://github.com/MrStahlfelge/gdx-controllerutils/wiki/Advanced-Controller-interface)
 
 ### Downs:
 
