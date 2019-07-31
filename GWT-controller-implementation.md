@@ -19,6 +19,7 @@ This just affects the HTMLproject. The implementation is compatible to the libGD
 
 * Use all GWT-controller-related bug fixes from libGDX 1.9.10 in your older projects. (That means, the controllers are working again in Firefox and Chrome.)
 * Implements [Advanced controller interface](https://github.com/MrStahlfelge/gdx-controllerutils/wiki/Advanced-Controller-interface)
+* Vibration is working in Chrome (since v0.4.0)
 
 ### Downs:
 
