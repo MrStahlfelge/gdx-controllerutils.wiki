@@ -42,8 +42,8 @@ Note that some buttons or axis can be set to `ControllerMapping.UNDEFINED`.
 #### Vibration
 
     boolean isVibrating();
-    void startVibration(float strength);
-    void stopVibration();
+    void startVibration(int milliseconds, float strength);
+    void cancelVibration();
 
 #### Connection state
 
