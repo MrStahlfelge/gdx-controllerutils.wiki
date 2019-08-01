@@ -1,4 +1,4 @@
-The `AdvancedController` interface gives you access to controller features that are not accessible by libGDX' core `Controller` interface - if the platform-dependant controller implementation you are using implements this interface. This way, you can query a button mapping for the controller, get game controllers to vibrate on desktop, but there are more features available. 
+The `AdvancedController` interface gives you access to controller features that are not accessible by libGDX' core `Controller` interface. This way, you can query a button mapping for the controller or get game controllers to vibrate. And there are more features available. 
 
 ### Installation
 
