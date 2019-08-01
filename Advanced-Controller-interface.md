@@ -57,7 +57,7 @@ If you hold references to a controller in your game, you might want to know if t
 
 #### Player Index
 
-Some MFI controllers can show the player index (like the Wii Remotes).
+Some controllers can show the player index (like the Wii Remotes or Xbox controllers can). Currently only supported on iOS.
 
     boolean supportsPlayerIndex();
     int getPlayerIndex();
