@@ -115,6 +115,8 @@ You can call this method in the `render()` or `act()` method of your mapping con
 
 If you want to redefine a mapping, reset the old defined mapping by calling `resetMappings()`.
 
+Some users might have a gamepad with accelerometer input or buttons/axis that are always reporting to be pressed. To ignore these buttons when you record your mappings, ask the user to not press any button and call `recordButtonsToIgnoreForMapping()` before your first call to `recordMappings()`.
+
 You can find an **example mapping configuration dialog** for the NES controller on Gist: [GamePadMappingDialog.java](https://gist.github.com/MrStahlfelge/b7dcef41050bd40130f515f14cce44d3) or in the [SMC Platformer example project](https://github.com/MrStahlfelge/SMC-libgdx).
 
 ### Loading and saving user's recorded mappings
