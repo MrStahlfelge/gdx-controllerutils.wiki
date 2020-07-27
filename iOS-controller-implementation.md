@@ -17,7 +17,7 @@ Change your IOSLauncher to use the initialize the iOS Controller implementation.
 When done, MFI controllers will work in your game.
 
 ### Adding support for iCade controllers
-MFI controllers are a good thing, however, most players don't own an MFI controller. There's a semi-standard available for using normal Bluetooth controllers on iOS that are supported by 8Bitdo and iPega devices: the [iCade mode](https://www.raywenderlich.com/2958-adding-icade-support-to-your-game). Basically, controllers in iCade mode pretend to be a Bluetooth keyboard and send key events. The iOS controller implementation can handle these events, but in order to get this key events you need to build your own libGDX iOS backend. That's why iCade support is not enabled by default.
+MFI controllers are a good thing, however, most players don't own an MFI controller. There's a semi-standard available for using normal Bluetooth controllers on iOS that are supported by 8Bitdo and iPega devices: the [iCade mode](https://www.raywenderlich.com/2958-adding-icade-support-to-your-game). Basically, controllers in iCade mode pretend to be a Bluetooth keyboard and send key events. The iOS controller implementation can handle these events, but you need some more changes in your ios project. That's why iCade support is not enabled by default.
 
 To enable iCade controller support, add the following line after calling `initializeIosControllers()`:
 
