@@ -155,4 +155,4 @@ On game start, bind it to all controllers by calling `Controllers.addListener(co
 Then, on every applicable call to `Gdx.input.setInputprocessor`, make also a call to `controllerToInputAdapter.setInputprocessor`.
 
 ## Example project
-Take a look at the [SMC Platformer example project](https://github.com/MrStahlfelge/SMC-libgdx) for sources using core-mapping.
+Take a look at the [SMC Platformer example project](https://github.com/MrStahlfelge/SMC-libgdx) [Falling Lightblocks](https://github.com/MrStahlfelge/lightblocks) for sources using core-mapping.
