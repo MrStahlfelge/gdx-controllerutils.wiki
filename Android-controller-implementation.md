@@ -12,3 +12,7 @@ You can use it by just changing the following lines in your build.gradle's Andro
 to: 
 
         compile "de.golfgl.gdxcontrollerutils:gdx-controllers-android:$cuversion"
+
+## Attention
+* Use cuversion 1.0.1 for libGDX versions 1.9.10 or lower
+* Use cuversion 2.0.0 or higher for libGDX version 1.9.11 and newer
