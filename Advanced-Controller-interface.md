@@ -41,6 +41,8 @@ Note that some buttons or axis can be set to `ControllerMapping.UNDEFINED`.
 
 #### Vibration
 
+Not supported on iOS.
+
     boolean isVibrating();
     void startVibration(int milliseconds, float strength);
     void cancelVibration();
