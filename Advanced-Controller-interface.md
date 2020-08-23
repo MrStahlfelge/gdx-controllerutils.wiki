@@ -41,7 +41,7 @@ Note that some buttons or axis can be set to `ControllerMapping.UNDEFINED`.
 
 #### Vibration
 
-Not supported on iOS.
+Not supported on iOS, on HTML5 only supported on Chrome.
 
     boolean isVibrating();
     void startVibration(int milliseconds, float strength);
