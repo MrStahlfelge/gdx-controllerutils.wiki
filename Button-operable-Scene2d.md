@@ -29,6 +29,16 @@ The initially focused Actor must be set by calling
 
 That's all. If the focused actor is not highlighted according to the skin's mouse over style, make sure that the actor is layed out correct before calling `setFocusedActor`, typically by calling `validate()` on a surrounding Table.
 
+## Adjusting the behaviour
+
+Most methods in `ControllerMenuStage` are protected and thus overridable by you.
+
+There are some predefined interfaces you can implement on Actors to adjust behaviour based on the focused Actor: 
+
+* `IControllerActable` to adjust behaviour when return key/default controller button was pressed
+* `IControllerScrollable` to adjust behaviour when arrow keys/controller direction buttons were pressed
+* `IControllerManageFocus` to adjust determination of next Actor to focus (since 2.1.0)
+
 #### More options
 You can also set an actor that is automatically hit when Escape (or back on Android) is pressed:
 
