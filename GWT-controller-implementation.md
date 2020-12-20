@@ -1,3 +1,6 @@
+| :information_source: Note | Removed from the repo with v2.3.0 and up, all features are included in [gdx-controllers v2](https://github.com/libgdx/gdx-controllers), usable with gdx 1.9.11+. If you still need to use an older gdx version, refer to [v2.2.1](https://github.com/MrStahlfelge/gdx-controllerutils/tree/2.2.1) |
+| --- | --- |
+
 libGDX' gdx-controllers has a GWT controller implementation. But in the past, I often had the problems that due to changes in the web browser, it did not work anymore on all browsers. Fixing PRs are usually mgered at some point of time, but due to how the project is configured you cannot use these fixes in projects that are not using the latest libGDX version.
 
 That's why gdx-controllerutils includes an own GWT controller implementation fork. You need at least libGDX 1.9.5 to use it in your project.
