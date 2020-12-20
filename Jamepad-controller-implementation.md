@@ -1,3 +1,6 @@
+| :information_source: Note | Removed from the repo with v2.3.0 and up, included in [gdx-controllers v2](https://github.com/libgdx/gdx-controllers), usable with gdx 1.9.11+. If you still need to use an older gdx version, refer to [v2.2.1](https://github.com/MrStahlfelge/gdx-controllerutils/tree/2.2.1) |
+| --- | --- |
+
 Thanks to [born2snipe](https://github.com/born2snipe) for his work on this.
 
 Just change the following lines in your build.gradle's desktop project to switch from libGDX controller implementation to [Jamepad](https://github.com/williamahartman/Jamepad):
