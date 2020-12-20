@@ -86,11 +86,11 @@ Controller button codes are unfortunately platform dependant. That's why there i
 * Android: [Google](https://developer.android.com/training/game-controllers/controller-input) or [Amazon](https://developer.amazon.com/de/docs/fire-tv/game-controller-input.html#inputreference) (the constants are the same)
 * Desktop: For Jamepad, see [axis enum](https://github.com/williamahartman/Jamepad/blob/master/src/com/studiohartman/jamepad/ControllerAxis.java) and [button enum](https://github.com/williamahartman/Jamepad/blob/master/src/com/studiohartman/jamepad/ControllerButton.java). For libGDX' default desktop controller implementation, there is no default so I would recommend you to use the Xbox Controller mapping as this is the most widespread mapping.
 
-If you only use controller implementations from this library, you also have the possibility to query the default mapping through `AndvancedController.getMapping()`:
+You also have the possibility to query the default mapping through `getMapping()`:
 
     @Override
     public boolean getDefaultMapping(MappedInputs defaultMapping, Controller controller) {
-        ControllerMapping controllerMapping = ((AdvancedController) controller).getMapping();
+        ControllerMapping controllerMapping = controller.getMapping();
 
         defaultMapping.putMapping(new MappedInput(AXIS_VERTICAL, new ControllerAxis(controllerMapping.axisLeftY)));
         defaultMapping.putMapping(new MappedInput(AXIS_HORIZONTAL, new ControllerAxis(controllerMapping.axisLeftX)));
