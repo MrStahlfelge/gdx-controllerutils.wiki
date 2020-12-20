@@ -1,3 +1,6 @@
+| :information_source: Note | Removed from the repo with v2.3.0 and up, all features are included in [gdx-controllers v2](https://github.com/libgdx/gdx-controllers), usable with gdx 1.9.11+. If you still need to use an older gdx version, refer to [v2.2.1](https://github.com/MrStahlfelge/gdx-controllerutils/tree/2.2.1) |
+| --- | --- |
+
 The `AdvancedController` interface gives you access to controller features that are not accessible by libGDX' core `Controller` interface. This way, you can query a button mapping for the controller or get game controllers to vibrate. And there are more features available. 
 
 ### Installation
