@@ -3,7 +3,7 @@ Table below shows what versions of libGDX or other dependencies are needed for g
 
 | gdx-controllerutils| libGDX        | gdx-controllers | RoboVM  | Jamepad
 | ------------------ | ------------- | --------------- | ------- | ---------
-| 2.3.x              | 1.9.11+ [1]   | 2.0.0+          | 2.3.12+ | 2.0.12.1
+| 2.3.x              | 1.9.11+ [1]   | 2.0.0+          | 2.3.12+ | -
 | 2.2.x              | 1.9.11+ [1]   | 1.9.11+         | 2.3.12+ | 2.0.12.1
 | 2.1.x              | 1.9.11+ [1]   | 1.9.11+         | 2.3.10+ | 2.0.12.1
 | 2.0.x              | 1.9.11+ [1]   | 1.9.11+         | 2.3.10+ | 2.0.9
