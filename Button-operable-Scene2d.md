@@ -53,6 +53,10 @@ controller-scene2d comes with actors that can be used with `ControllerMenuStage`
 #### ControllerList
 `ControllerList` extends Scene2d's `List`. On arrow keys or d-pad button the selected item is changed.
 
+#### Focusable actors
+
+Most of the scene2d widgets have been extended to automatically call `ControllerMenuStage#addFocusableActor`. They follow the original naming, prepended by `Focusable` (`FocusableButton`, `FocusableImage`, and so forth).
+
 ### Adjusting the behaviour
 
 Most methods in `ControllerMenuStage` are protected and thus overridable by you.
